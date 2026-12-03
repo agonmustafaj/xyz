@@ -8,22 +8,23 @@ export function About() {
       className="relative scroll-mt-24 bg-bg-alt py-24 md:py-32"
       aria-labelledby="about-heading"
     >
-      <div className="mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-        <SectionReveal>
-          <div className="relative mx-auto max-w-sm overflow-hidden rounded-[1.75rem] border border-accent/20 bg-[#0f0a0e] lg:mx-0">
+      <div className="mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
+        {/* Original photo second — after AI hero, like Agon */}
+        <SectionReveal className="order-2 lg:order-1">
+          <div className="mx-auto max-w-[320px] overflow-hidden border border-accent/20 bg-bg shadow-[0_20px_50px_rgba(197,138,167,0.12)] lg:mx-0">
             <img
-              src={site.portrait.src}
-              alt={site.portrait.alt}
-              width={720}
-              height={720}
-              className="block w-full object-cover"
+              src={site.portraitPhoto.src}
+              alt={site.portraitPhoto.alt}
+              width={900}
+              height={900}
+              className="block aspect-[3/4] w-full object-cover object-top"
               loading="lazy"
               decoding="async"
             />
           </div>
         </SectionReveal>
 
-        <div>
+        <div className="order-1 lg:order-2">
           <SectionReveal>
             <p className="mb-4 text-[11px] tracking-[0.28em] text-accent uppercase">
               {about.eyebrow}
