@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { site } from '../data/content'
-import { GlassSphere } from './GlassSphere'
+import { Portrait } from './Portrait'
 
 type Props = {
   ready: boolean
@@ -75,7 +75,7 @@ export function Hero({ ready }: Props) {
           animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <GlassSphere />
+          <Portrait />
         </motion.div>
       </div>
 
