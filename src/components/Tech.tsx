@@ -26,11 +26,10 @@ export function Tech() {
             id="tech-heading"
             className="font-serif text-[clamp(2.4rem,5vw,4rem)] leading-[1.05] tracking-[-0.02em]"
           >
-            Tech stack
+            Focus areas
           </h2>
           <p className="mt-4 max-w-lg text-text/65">
-            Placeholder skills — edit categories and items in{' '}
-            <code className="text-sm text-accent">src/data/content.ts</code>.
+            Foundations, data &amp; AI training, and hands-on collaborative practice.
           </p>
         </SectionReveal>
 
