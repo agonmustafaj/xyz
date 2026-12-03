@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail } from 'lucide-react'
 import { contact } from '../data/content'
-import { GitHubIcon, LinkedInIcon } from './icons'
+import { LinkedInIcon } from './icons'
 import { SectionReveal } from './SectionReveal'
 
 export function Contact() {
@@ -54,21 +54,13 @@ export function Contact() {
               <li>
                 <a
                   href={contact.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-text/70 transition-colors hover:text-text"
-                  aria-label="LinkedIn (placeholder)"
+                  aria-label="Blerta Ferati on LinkedIn"
                 >
                   <LinkedInIcon size={16} />
                   LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href={contact.github}
-                  className="inline-flex items-center gap-2 text-sm text-text/70 transition-colors hover:text-text"
-                  aria-label="GitHub (placeholder)"
-                >
-                  <GitHubIcon size={16} />
-                  GitHub
                 </a>
               </li>
             </ul>

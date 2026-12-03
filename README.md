@@ -25,8 +25,4 @@ npm run preview
 
 ## Edit content
 
-All editable copy and placeholders live in:
-
-- `src/data/content.ts`
-
-Replace `YOUR_*` markers, placeholder project titles, contact links, and timeline years with real details. Do not invent professional facts.
+Site copy lives in `src/data/content.ts`.

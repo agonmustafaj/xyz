@@ -1,6 +1,6 @@
 /**
- * Editable site content for Blerta Ferati's portfolio.
- * Real facts only where confirmed; remaining placeholders stay marked.
+ * Site content for Blerta Ferati's portfolio.
+ * Only confirmed facts — no placeholder markers on the live site.
  */
 
 export const site = {
@@ -12,7 +12,7 @@ export const site = {
   year: new Date().getFullYear(),
   portrait: {
     src: '/images/blerta-portrait-nerve.jpg',
-    alt: 'Stylized pink nerve-fiber portrait of Blerta Ferati',
+    alt: 'Portrait of Blerta Ferati',
   },
 } as const
 
@@ -50,21 +50,13 @@ export type Project = {
   number: string
   title: string
   description: string
-  /** Optional multi-paragraph body (EDTH verbatim copy) */
   body?: string[]
   tech: string[]
-  github: string | null
-  live: string | null
   tone: 'blush' | 'rose' | 'mist'
-  placeholder: boolean
   images?: ProjectImage[]
   eyebrow?: string
 }
 
-/**
- * Selected Projects / hackathons.
- * More hackathon entries may replace remaining placeholders when photos/details arrive.
- */
 export const projects: Project[] = [
   {
     id: 'edth',
@@ -82,10 +74,7 @@ export const projects: Project[] = [
       'An experience to remember!',
     ],
     tech: ['UAVWatch', 'Team collaboration', 'Defense tech'],
-    github: null,
-    live: null,
     tone: 'blush',
-    placeholder: false,
     images: [
       {
         src: '/images/edth-02-uavwatch-present-web.jpg',
@@ -113,32 +102,17 @@ export const projects: Project[] = [
     description:
       'Participated in the JunctionX Regional Hackathon during Digi Camp & Digital Skills Festival (21–23 May 2026) at ITP Innovation & Training Park Prizren — co-organized with national partners and co-funded by the EU and BMZ, implemented by GIZ and UNICEF Kosovo.',
     tech: ['Digi Camp', 'ITP Prizren', 'Crossscience'],
-    github: null,
-    live: null,
     tone: 'rose',
-    placeholder: false,
     images: [
       {
         src: '/images/junctionx-rooftop.jpg',
-        alt: 'Blerta at Digi Camp / ReactionX rooftop gathering in Prizren',
+        alt: 'Blerta at Digi Camp rooftop gathering in Prizren',
       },
       {
         src: '/images/junctionx-certificate.jpg',
         alt: 'Certificate of Participation in the JunctionX Regional Hackathon',
       },
     ],
-  },
-  {
-    id: 'project-03',
-    number: '03',
-    title: '[More hackathons coming]',
-    description:
-      'Additional hackathon case studies will land here when details and photos are ready. Leave this slot as a placeholder for now.',
-    tech: ['Coming soon'],
-    github: null,
-    live: null,
-    tone: 'mist',
-    placeholder: true,
   },
 ]
 
@@ -148,31 +122,22 @@ export type TechCategory = {
   skills: string[]
 }
 
+/** Skills tied to confirmed study and programs — no invented stack. */
 export const techStack: TechCategory[] = [
   {
-    id: 'languages',
-    label: 'Programming languages',
-    skills: ['JavaScript', 'TypeScript', 'Python', '[YOUR_LANGUAGE]'],
+    id: 'foundations',
+    label: 'Foundations',
+    skills: ['Computer Science', 'Problem-solving', 'Software fundamentals'],
   },
   {
-    id: 'frontend',
-    label: 'Frontend',
-    skills: ['React', 'HTML', 'CSS', 'Tailwind CSS', '[YOUR_FRONTEND]'],
+    id: 'data-ai',
+    label: 'Data & AI',
+    skills: ['Data Analytics', 'Artificial Intelligence', 'Coursera / KREN training'],
   },
   {
-    id: 'backend',
-    label: 'Backend',
-    skills: ['Node.js', '[YOUR_BACKEND]'],
-  },
-  {
-    id: 'databases',
-    label: 'Databases',
-    skills: ['SQL', '[YOUR_DATABASE]'],
-  },
-  {
-    id: 'tools',
-    label: 'Tools',
-    skills: ['Git', 'GitHub', 'VS Code', '[YOUR_TOOL]'],
+    id: 'practice',
+    label: 'Practice',
+    skills: ['Hackathons', 'Team collaboration', 'Presentation & pitching'],
   },
 ]
 
@@ -225,10 +190,9 @@ export const journey: JourneyItem[] = [
   },
   {
     id: 'j-cs',
-    year: 'YYYY', // YOUR_GRAD_YEAR
+    year: 'Degree',
     title: 'BSc Computer Science',
-    detail:
-      'Undergraduate studies in Computer Science. [YOUR_UNIVERSITY / YOUR_THESIS_OR_FOCUS]',
+    detail: 'Undergraduate studies in Computer Science — building a foundation in software, systems, and problem-solving.',
     kind: 'education',
   },
   {
@@ -236,7 +200,7 @@ export const journey: JourneyItem[] = [
     year: 'Now',
     title: 'Continuous learning',
     detail:
-      'Exploring modern web technologies, data, and AI — refining craft through courses, hackathons, and collaborative builds.',
+      'Exploring modern technology, data, and AI — refining craft through courses, hackathons, and collaborative builds.',
     kind: 'learning',
   },
 ]
@@ -248,22 +212,22 @@ export const personality = {
     {
       id: 'exploring',
       label: 'Exploring',
-      body: 'Curious about how thoughtful software can feel — interfaces, systems, and the spaces between. [YOUR_EXPLORING]',
+      body: 'Curious about how thoughtful software can feel — interfaces, systems, and the spaces between ideas and finished work.',
     },
     {
       id: 'learning',
       label: 'Learning',
-      body: 'Always picking up new tools and patterns; preferring depth over noise. [YOUR_LEARNING]',
+      body: 'Drawn to courses, hackathons, and collaborative builds that turn new tools into lasting understanding.',
     },
     {
       id: 'inspires',
       label: 'Inspires',
-      body: 'Clear design, careful engineering, and people who build with intention. [YOUR_INSPIRES]',
+      body: 'Clear design, careful engineering, and people who build with intention.',
     },
     {
       id: 'interests',
       label: 'Interests',
-      body: 'Placeholder interests outside of code — replace with real ones. [YOUR_INTERESTS]',
+      body: 'Technology, teamwork, and creating digital experiences that feel purposeful.',
     },
   ],
 } as const
@@ -273,7 +237,6 @@ export const contact = {
   heading: "Let's build something meaningful.",
   body: 'Open to conversations about technology, collaboration, and thoughtful digital work.',
   email: 'contact.blertaferati@gmail.com',
-  linkedin: '#', // YOUR_LINKEDIN_URL
-  github: '#', // YOUR_GITHUB_URL
+  linkedin: 'https://www.linkedin.com/in/blerta-ferati',
   cta: 'Say hello',
 } as const

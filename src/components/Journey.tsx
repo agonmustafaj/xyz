@@ -27,7 +27,7 @@ export function Journey() {
             Education & journey
           </h2>
           <p className="mt-4 max-w-lg text-text/65">
-            Certifications, hackathons, and ongoing learning — facts only, as confirmed.
+            Certifications, hackathons, and ongoing learning.
           </p>
         </SectionReveal>
 

@@ -36,9 +36,6 @@ export function Portrait() {
         />
       </motion.div>
 
-      <p className="mt-4 text-center text-[10px] tracking-[0.22em] text-text/40 uppercase">
-        Identity · AI-treated portrait
-      </p>
     </div>
   )
 }

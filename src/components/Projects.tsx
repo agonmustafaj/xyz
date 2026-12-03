@@ -33,11 +33,6 @@ function ProjectVisual({ project }: { project: Project }) {
             {project.number}
           </span>
         </div>
-        {project.placeholder && (
-          <span className="absolute top-4 left-4 border border-accent/30 bg-bg/70 px-2.5 py-1 text-[10px] tracking-[0.16em] text-text/60 uppercase backdrop-blur-sm">
-            Coming soon
-          </span>
-        )}
       </div>
     )
   }
@@ -52,11 +47,6 @@ function ProjectVisual({ project }: { project: Project }) {
           loading="lazy"
           decoding="async"
         />
-        {project.placeholder && (
-          <span className="absolute top-4 left-4 border border-accent/30 bg-bg/70 px-2.5 py-1 text-[10px] tracking-[0.16em] text-text/60 uppercase backdrop-blur-sm">
-            Placeholder
-          </span>
-        )}
       </div>
       {images.length > 1 && (
         <ul className="grid grid-cols-4 gap-2">
@@ -108,8 +98,7 @@ export function Projects() {
             Projects & hackathons
           </h2>
           <p className="mt-4 max-w-lg text-text/65">
-            Featured hackathons first — more case studies will replace the remaining
-            placeholder when details and photos arrive.
+            Featured hackathons and collaborative builds.
           </p>
         </SectionReveal>
 
