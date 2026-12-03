@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { navLinks, site } from '../data/content'
 
 export function Nav() {
@@ -31,22 +32,23 @@ export function Nav() {
         className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8"
         aria-label="Primary"
       >
-        <a
-          href="#top"
+        <Link
+          to="/"
           className="font-serif text-lg tracking-wide text-text transition-opacity hover:opacity-70"
+          onClick={() => setOpen(false)}
         >
           {site.initials}
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
+              <NavLink
+                to={link.href}
                 className="text-sm tracking-[0.12em] text-text/75 uppercase transition-colors hover:text-text"
               >
                 {link.label}
-              </a>
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -76,13 +78,13 @@ export function Nav() {
             <ul className="flex flex-col gap-1 px-5 py-6">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
+                  <NavLink
+                    to={link.href}
                     className="block py-3 text-base tracking-[0.08em] text-text uppercase"
                     onClick={() => setOpen(false)}
                   >
                     {link.label}
-                  </a>
+                  </NavLink>
                 </li>
               ))}
             </ul>

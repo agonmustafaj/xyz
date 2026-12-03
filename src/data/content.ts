@@ -3,6 +3,11 @@
  * Only confirmed facts — no placeholder markers on the live site.
  */
 
+export type ProjectImage = {
+  src: string
+  alt: string
+}
+
 export const site = {
   name: 'Blerta Ferati',
   initials: 'BF',
@@ -23,11 +28,158 @@ export const site = {
 } as const
 
 export const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Journey', href: '#journey' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '/#about' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Journey', href: '/#journey' },
+  { label: 'Contact', href: '/#contact' },
 ] as const
+
+export type ExperienceKind =
+  | 'hackathon'
+  | 'certification'
+  | 'education'
+  | 'learning'
+  | 'milestone'
+
+export type Experience = {
+  slug: string
+  kind: ExperienceKind
+  eyebrow: string
+  title: string
+  date: string
+  summary: string
+  body: string[]
+  tech?: string[]
+  quote?: string
+  images?: ProjectImage[]
+}
+
+/** Dedicated pages for hackathons, certifications, and journey milestones. */
+export const experiences: Experience[] = [
+  {
+    slug: 'european-defense-tech-hackathon',
+    kind: 'hackathon',
+    eyebrow: 'Hackathon · Top 15 of 37',
+    title: 'European Defense Tech Hackathon',
+    date: '20–22 November 2026',
+    summary:
+      'EDTH — the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo.',
+    body: [
+      'It was a pleasure to be part of EDTH - European Defense Tech Hackathon, the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo!',
+      '20, 21 and 22 November were three exciting and meaningful days for me and my team, filled with challenges, teamwork, new ideas and valuable experiences.',
+      'Out of 37 participating teams, we proudly made it to the Top 15 finalist teams!',
+      "I'm truly grateful for this opportunity and proud of what we achieved together. It was a great experience to collaborate, learn, exchange ideas and meet so many talented people.",
+      'A big thank you to European Defense Tech, Innovation Centre Kosovo, XY CYBER, the Ministry of Defence of Kosovo, all the mentors, organisers and everyone who made this event possible.',
+      'An experience to remember!',
+    ],
+    tech: ['UAVWatch', 'Team collaboration', 'Defense tech'],
+    images: [
+      {
+        src: '/images/edth-02-uavwatch-present-web.jpg',
+        alt: 'UAVWatch pitch at EDTH with Ministry of Defence audience',
+      },
+      {
+        src: '/images/edth-01-team-table-web.jpg',
+        alt: 'Blerta with her EDTH team at the work table',
+      },
+      {
+        src: '/images/edth-04-team-present-web.jpg',
+        alt: 'Team presenting during the European Defense Tech Hackathon',
+      },
+      {
+        src: '/images/edth-03-hall-overview-web.jpg',
+        alt: 'EDTH atrium overview with event banners',
+      },
+    ],
+  },
+  {
+    slug: 'junctionx-regional-hackathon',
+    kind: 'hackathon',
+    eyebrow: 'Hackathon · Certificate of Participation',
+    title: 'JunctionX Regional Hackathon',
+    date: '21–23 May 2026',
+    summary:
+      'Participated in the JunctionX Regional Hackathon during Digi Camp & Digital Skills Festival at ITP Innovation & Training Park Prizren.',
+    body: [
+      'Participated in the JunctionX Regional Hackathon during Digi Camp & Digital Skills Festival (21–23 May 2026) at ITP Innovation & Training Park Prizren.',
+      'The program was co-organized with national partners and co-funded by the EU and BMZ, implemented by GIZ and UNICEF Kosovo.',
+      'A certificate of participation marks the three days of Digi Camp collaboration, learning, and building alongside peers at ITP Prizren.',
+    ],
+    tech: ['Digi Camp', 'ITP Prizren', 'Crossscience'],
+    images: [
+      {
+        src: '/images/junctionx-rooftop.jpg',
+        alt: 'Blerta at Digi Camp rooftop gathering in Prizren',
+      },
+      {
+        src: '/images/junctionx-certificate.jpg',
+        alt: 'Certificate of Participation in the JunctionX Regional Hackathon',
+      },
+    ],
+  },
+  {
+    slug: 'kren-data-analytics-ai',
+    kind: 'certification',
+    eyebrow: 'Certification · 110 participants',
+    title: 'Data Analytics & Artificial Intelligence',
+    date: '30 June 2026',
+    summary:
+      'Certificate of Attendance — Data Analytics and Artificial Intelligence training with Digital Development Partnership, The World Bank, KREN, and Coursera.',
+    body: [
+      'Certificate of Attendance for the Data Analytics and Artificial Intelligence training program with Digital Development Partnership, The World Bank, KREN (Kosovo Research and Education Network), and Coursera.',
+      'One of 110 certified participants — thankful for the knowledge, experience, and opportunities this program provided.',
+    ],
+    tech: ['Data Analytics', 'Artificial Intelligence', 'Coursera', 'KREN'],
+    quote:
+      'Happy to have successfully completed the Data Analytics and Artificial Intelligence training program and to be one of the 110 certified participants. Thankful for the knowledge, experience, and opportunities this program provided.',
+    images: [
+      {
+        src: '/images/kren-ceremony.jpg',
+        alt: 'Blerta receiving the KREN Data Analytics & AI certificate',
+      },
+      {
+        src: '/images/kren-certificate.jpg',
+        alt: 'Close-up of the KREN / World Bank / Coursera certificate',
+      },
+    ],
+  },
+  {
+    slug: 'bsc-computer-science',
+    kind: 'education',
+    eyebrow: 'Education',
+    title: 'BSc Computer Science',
+    date: 'Degree',
+    summary:
+      'Undergraduate studies in Computer Science — building a foundation in software, systems, and problem-solving.',
+    body: [
+      'Undergraduate studies in Computer Science — building a foundation in software, systems, and problem-solving.',
+      'The degree anchors how I approach technology: careful craft, clear thinking, and turning ideas into digital experiences.',
+    ],
+    tech: ['Computer Science', 'Software fundamentals', 'Problem-solving'],
+  },
+  {
+    slug: 'continuous-learning',
+    kind: 'learning',
+    eyebrow: 'Learning',
+    title: 'Continuous learning',
+    date: 'Now',
+    summary:
+      'Exploring modern technology, data, and AI — refining craft through courses, hackathons, and collaborative builds.',
+    body: [
+      'Exploring modern technology, data, and AI — refining craft through courses, hackathons, and collaborative builds.',
+      'I care about learning in the open: trying new tools, sharing progress, and building with people who value intentional work.',
+    ],
+    tech: ['Data & AI', 'Hackathons', 'Collaborative builds'],
+  },
+]
+
+export function getExperience(slug: string): Experience | undefined {
+  return experiences.find((e) => e.slug === slug)
+}
+
+export function experiencePath(slug: string): string {
+  return `/experience/${slug}`
+}
 
 export const about = {
   eyebrow: 'About',
@@ -46,17 +198,12 @@ export const about = {
   ],
 } as const
 
-export type ProjectImage = {
-  src: string
-  alt: string
-}
-
 export type Project = {
   id: string
+  slug: string
   number: string
   title: string
   description: string
-  body?: string[]
   tech: string[]
   tone: 'blush' | 'rose' | 'mist'
   images?: ProjectImage[]
@@ -66,19 +213,12 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'edth',
+    slug: 'european-defense-tech-hackathon',
     number: '01',
     eyebrow: 'Hackathon · Top 15 of 37',
     title: 'European Defense Tech Hackathon',
     description:
-      'EDTH — the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo.',
-    body: [
-      'It was a pleasure to be part of EDTH - European Defense Tech Hackathon, the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo!',
-      '20, 21 and 22 November were three exciting and meaningful days for me and my team, filled with challenges, teamwork, new ideas and valuable experiences.',
-      'Out of 37 participating teams, we proudly made it to the Top 15 finalist teams!',
-      "I'm truly grateful for this opportunity and proud of what we achieved together. It was a great experience to collaborate, learn, exchange ideas and meet so many talented people.",
-      'A big thank you to European Defense Tech, Innovation Centre Kosovo, XY CYBER, the Ministry of Defence of Kosovo, all the mentors, organisers and everyone who made this event possible.',
-      'An experience to remember!',
-    ],
+      'EDTH — the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo. Top 15 of 37 teams.',
     tech: ['UAVWatch', 'Team collaboration', 'Defense tech'],
     tone: 'blush',
     images: [
@@ -102,11 +242,12 @@ export const projects: Project[] = [
   },
   {
     id: 'junctionx',
+    slug: 'junctionx-regional-hackathon',
     number: '02',
     eyebrow: 'Hackathon · Certificate of Participation',
     title: 'JunctionX Regional Hackathon',
     description:
-      'Participated in the JunctionX Regional Hackathon during Digi Camp & Digital Skills Festival (21–23 May 2026) at ITP Innovation & Training Park Prizren — co-organized with national partners and co-funded by the EU and BMZ, implemented by GIZ and UNICEF Kosovo.',
+      'Participated in the JunctionX Regional Hackathon during Digi Camp & Digital Skills Festival (21–23 May 2026) at ITP Innovation & Training Park Prizren.',
     tech: ['Digi Camp', 'ITP Prizren', 'Crossscience'],
     tone: 'rose',
     images: [
@@ -149,6 +290,7 @@ export const techStack: TechCategory[] = [
 
 export type JourneyItem = {
   id: string
+  slug: string
   year: string
   title: string
   detail: string
@@ -160,6 +302,7 @@ export type JourneyItem = {
 export const journey: JourneyItem[] = [
   {
     id: 'j-edth',
+    slug: 'european-defense-tech-hackathon',
     year: 'Nov 2026',
     title: 'European Defense Tech Hackathon',
     detail:
@@ -168,6 +311,7 @@ export const journey: JourneyItem[] = [
   },
   {
     id: 'j-kren',
+    slug: 'kren-data-analytics-ai',
     year: '30.06.2026',
     title: 'Data Analytics & Artificial Intelligence',
     detail:
@@ -188,6 +332,7 @@ export const journey: JourneyItem[] = [
   },
   {
     id: 'j-junctionx',
+    slug: 'junctionx-regional-hackathon',
     year: '21–23 May 2026',
     title: 'JunctionX Regional Hackathon',
     detail:
@@ -196,13 +341,16 @@ export const journey: JourneyItem[] = [
   },
   {
     id: 'j-cs',
+    slug: 'bsc-computer-science',
     year: 'Degree',
     title: 'BSc Computer Science',
-    detail: 'Undergraduate studies in Computer Science — building a foundation in software, systems, and problem-solving.',
+    detail:
+      'Undergraduate studies in Computer Science — building a foundation in software, systems, and problem-solving.',
     kind: 'education',
   },
   {
     id: 'j-learn',
+    slug: 'continuous-learning',
     year: 'Now',
     title: 'Continuous learning',
     detail:

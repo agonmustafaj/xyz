@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
-import { projects, type Project } from '../data/content'
+import { Link } from 'react-router-dom'
+import { experiencePath, projects, type Project } from '../data/content'
 import { SectionReveal } from './SectionReveal'
 
 const toneClass: Record<Project['tone'], string> = {
@@ -98,7 +100,7 @@ export function Projects() {
             Projects & hackathons
           </h2>
           <p className="mt-4 max-w-lg text-text/65">
-            Featured hackathons and collaborative builds.
+            Featured hackathons and collaborative builds — open each for the full story.
           </p>
         </SectionReveal>
 
@@ -117,7 +119,9 @@ export function Projects() {
                       whileHover={{ y: -3 }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <ProjectVisual project={project} />
+                      <Link to={experiencePath(project.slug)} className="block">
+                        <ProjectVisual project={project} />
+                      </Link>
                     </motion.div>
 
                     <div className={reverse ? 'lg:pr-6' : 'lg:pl-2'}>
@@ -128,19 +132,16 @@ export function Projects() {
                         </p>
                       )}
                       <h3 className="mt-2 font-serif text-3xl tracking-[-0.02em] md:text-4xl">
-                        {project.title}
+                        <Link
+                          to={experiencePath(project.slug)}
+                          className="transition-colors hover:text-accent"
+                        >
+                          {project.title}
+                        </Link>
                       </h3>
                       <p className="mt-4 max-w-md leading-relaxed text-text/70">
                         {project.description}
                       </p>
-                      {project.body?.map((para) => (
-                        <p
-                          key={para.slice(0, 48)}
-                          className="mt-3 max-w-md leading-relaxed text-text/65"
-                        >
-                          {para}
-                        </p>
-                      ))}
                       <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
                         {project.tech.map((t) => (
                           <li
@@ -151,6 +152,13 @@ export function Projects() {
                           </li>
                         ))}
                       </ul>
+                      <Link
+                        to={experiencePath(project.slug)}
+                        className="mt-8 inline-flex items-center gap-2 text-sm tracking-[0.12em] text-accent uppercase transition-opacity hover:opacity-70"
+                      >
+                        View story
+                        <ArrowUpRight size={16} strokeWidth={1.5} />
+                      </Link>
                     </div>
                   </article>
                 </SectionReveal>
