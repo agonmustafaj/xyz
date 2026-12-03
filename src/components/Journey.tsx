@@ -7,6 +7,7 @@ const kindLabel: Record<(typeof journey)[number]['kind'], string> = {
   milestone: 'Milestone',
   certification: 'Certification',
   learning: 'Learning',
+  hackathon: 'Hackathon',
 }
 
 export function Journey() {
@@ -26,7 +27,7 @@ export function Journey() {
             Education & journey
           </h2>
           <p className="mt-4 max-w-lg text-text/65">
-            Timeline placeholders — fill in real years and details when ready.
+            Certifications, hackathons, and ongoing learning — facts only, as confirmed.
           </p>
         </SectionReveal>
 
@@ -55,6 +56,39 @@ export function Journey() {
                           {item.title}
                         </h3>
                         <p className="mt-3 leading-relaxed text-text/65">{item.detail}</p>
+                        {item.quote && (
+                          <blockquote
+                            className={`mt-5 border-accent/30 pt-4 text-base leading-relaxed text-text/70 italic ${
+                              left
+                                ? 'border-r pr-4 md:ml-auto md:max-w-md'
+                                : 'border-l pl-4 max-w-md'
+                            }`}
+                          >
+                            “{item.quote}”
+                          </blockquote>
+                        )}
+                        {item.images && item.images.length > 0 && (
+                          <div
+                            className={`mt-6 grid gap-3 sm:grid-cols-2 ${
+                              left ? 'md:ml-auto md:max-w-md' : 'max-w-md'
+                            }`}
+                          >
+                            {item.images.map((img) => (
+                              <figure
+                                key={img.src}
+                                className="overflow-hidden border border-accent/20"
+                              >
+                                <img
+                                  src={img.src}
+                                  alt={img.alt}
+                                  className="aspect-[4/3] w-full object-cover"
+                                  loading="lazy"
+                                  decoding="async"
+                                />
+                              </figure>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
 
