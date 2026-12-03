@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
-import { journey } from '../data/content'
+import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { experiencePath, journey } from '../data/content'
 import { SectionReveal } from './SectionReveal'
 
 const kindLabel: Record<(typeof journey)[number]['kind'], string> = {
@@ -27,7 +29,7 @@ export function Journey() {
             Education & journey
           </h2>
           <p className="mt-4 max-w-lg text-text/65">
-            Certifications, hackathons, and ongoing learning.
+            Certifications, hackathons, and ongoing learning — each with its own page.
           </p>
         </SectionReveal>
 
@@ -40,6 +42,7 @@ export function Journey() {
           <ol className="space-y-12 md:space-y-16">
             {journey.map((item, index) => {
               const left = index % 2 === 0
+              const href = experiencePath(item.slug)
               return (
                 <li key={item.id} className="relative">
                   <SectionReveal>
@@ -53,7 +56,9 @@ export function Journey() {
                           {kindLabel[item.kind]} · {item.year}
                         </p>
                         <h3 className="font-serif mt-2 text-2xl tracking-[-0.02em] md:text-3xl">
-                          {item.title}
+                          <Link to={href} className="transition-colors hover:text-accent">
+                            {item.title}
+                          </Link>
                         </h3>
                         <p className="mt-3 leading-relaxed text-text/65">{item.detail}</p>
                         {item.quote && (
@@ -78,17 +83,30 @@ export function Journey() {
                                 key={img.src}
                                 className="overflow-hidden border border-accent/20"
                               >
-                                <img
-                                  src={img.src}
-                                  alt={img.alt}
-                                  className="aspect-[4/3] w-full object-cover"
-                                  loading="lazy"
-                                  decoding="async"
-                                />
+                                <Link to={href}>
+                                  <img
+                                    src={img.src}
+                                    alt={img.alt}
+                                    className="aspect-[4/3] w-full object-cover"
+                                    loading="lazy"
+                                    decoding="async"
+                                  />
+                                </Link>
                               </figure>
                             ))}
                           </div>
                         )}
+                        <div
+                          className={`mt-5 ${left ? 'md:flex md:justify-end' : ''}`}
+                        >
+                          <Link
+                            to={href}
+                            className="inline-flex items-center gap-2 text-sm tracking-[0.12em] text-accent uppercase transition-opacity hover:opacity-70"
+                          >
+                            Open page
+                            <ArrowUpRight size={16} strokeWidth={1.5} />
+                          </Link>
+                        </div>
                       </div>
                     </div>
 
