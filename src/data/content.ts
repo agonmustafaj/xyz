@@ -10,9 +10,15 @@ export const site = {
   manifesto: ['Exploring technology.', 'Building ideas.', 'Creating digital experiences.'],
   status: 'Exploring the digital world',
   year: new Date().getFullYear(),
-  portrait: {
+  /** Hero — AI nerve-fiber portrait (Agon homepage style, brand pinks) */
+  portraitAi: {
     src: '/images/blerta-portrait-nerve.jpg',
-    alt: 'Portrait of Blerta Ferati',
+    alt: 'AI neural portrait of Blerta Ferati',
+  },
+  /** About — original photograph */
+  portraitPhoto: {
+    src: '/images/blerta-portrait-original.jpg',
+    alt: 'Blerta Ferati',
   },
 } as const
 
