@@ -44,6 +44,8 @@ export function Portrait() {
         >
           <img
             src={site.portraitAi.src}
+            srcSet={site.portraitAi.srcSet}
+            sizes={site.portraitAi.sizes}
             alt={site.portraitAi.alt}
             width={1024}
             height={1024}

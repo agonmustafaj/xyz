@@ -16,7 +16,7 @@ export function CertificationsPage() {
         title={`Certifications | ${site.name}`}
         description={certificationsPage.intro}
         path="/certifications"
-        image="/images/certs/LANGDLBFTDUU.jpg"
+        image="/images/certs/LANGDLBFTDUU.webp"
       />
       <div className="pt-10">
         <div className="mx-auto max-w-6xl px-5 pt-20 md:px-8">

@@ -10,7 +10,7 @@ export type SeoProps = {
 }
 
 const SITE_URL = 'https://blertaferati.netlify.app'
-const DEFAULT_IMAGE = `${SITE_URL}/images/blerta-portrait-nerve.jpg`
+const DEFAULT_IMAGE = `${SITE_URL}/images/blerta-portrait-nerve.jpg` // jpg for social crawlers
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null
