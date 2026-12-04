@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { site } from '../data/content'
 
 /**
- * Hero AI nerve portrait — Agon homepage sculpture treatment,
+ * Hero AI nerve portrait, Agon homepage sculpture treatment,
  * recolored to Blerta brand pinks.
  */
 export function Portrait() {

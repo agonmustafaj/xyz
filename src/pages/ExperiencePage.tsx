@@ -5,9 +5,11 @@ import {
   experiencePath,
   experiences,
   getExperience,
+  site,
   type Experience,
 } from '../data/content'
 import { SectionReveal } from '../components/SectionReveal'
+import { Seo } from '../components/Seo'
 
 const kindLabel: Record<Experience['kind'], string> = {
   hackathon: 'Hackathon',
@@ -74,15 +76,6 @@ export function ExperiencePage() {
     window.scrollTo(0, 0)
   }, [slug])
 
-  useEffect(() => {
-    if (!experience) return
-    const prev = document.title
-    document.title = `${experience.title} — Blerta Ferati`
-    return () => {
-      document.title = prev
-    }
-  }, [experience])
-
   if (!experience) {
     return <Navigate to="/" replace />
   }
@@ -90,9 +83,17 @@ export function ExperiencePage() {
   const index = experiences.findIndex((e) => e.slug === experience.slug)
   const prev = index > 0 ? experiences[index - 1] : undefined
   const next = index < experiences.length - 1 ? experiences[index + 1] : undefined
+  const heroImage = experience.images?.[0]?.src ?? site.portraitAi.src
 
   return (
     <article className="pb-24 md:pb-32">
+      <Seo
+        title={`${experience.title} | ${site.name}`}
+        description={experience.summary}
+        path={`/experience/${experience.slug}`}
+        image={heroImage}
+        type="article"
+      />
       <header className="relative overflow-hidden border-b border-accent/15 bg-bg-alt pt-28 pb-16 md:pt-32 md:pb-20">
         <div
           className="grid-faint pointer-events-none absolute inset-0 opacity-35"
