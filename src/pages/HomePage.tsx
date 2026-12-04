@@ -12,7 +12,8 @@ import { Seo } from '../components/Seo'
 import { Tech } from '../components/Tech'
 import { site } from '../data/content'
 
-const LOADER_MS = 1600
+const LOADER_MS = 700
+const LOADER_SEEN_KEY = 'bf-loader-seen'
 
 export function HomePage() {
   const [loading, setLoading] = useState(true)
@@ -21,11 +22,22 @@ export function HomePage() {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const delay = reduce ? 200 : LOADER_MS
+    let seen = false
+    try {
+      seen = sessionStorage.getItem(LOADER_SEEN_KEY) === '1'
+    } catch {
+      /* ignore */
+    }
+    const delay = reduce || seen ? 120 : LOADER_MS
 
     const t = window.setTimeout(() => {
       setLoading(false)
-      window.setTimeout(() => setReady(true), reduce ? 50 : 120)
+      try {
+        sessionStorage.setItem(LOADER_SEEN_KEY, '1')
+      } catch {
+        /* ignore */
+      }
+      window.setTimeout(() => setReady(true), reduce || seen ? 40 : 100)
     }, delay)
 
     return () => window.clearTimeout(t)

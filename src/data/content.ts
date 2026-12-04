@@ -18,12 +18,15 @@ export const site = {
   url: 'https://blertaferati.netlify.app',
   /** Hero: AI nerve-fiber portrait (Agon homepage style, brand pinks) */
   portraitAi: {
-    src: '/images/blerta-portrait-nerve.jpg',
+    src: '/images/blerta-portrait-nerve.webp',
+    srcSet:
+      '/images/blerta-portrait-nerve-640.webp 640w, /images/blerta-portrait-nerve-840.webp 840w, /images/blerta-portrait-nerve.webp 1024w',
+    sizes: '(min-width: 1024px) 420px, min(380px, 88vw)',
     alt: 'AI neural portrait of Blerta Ferati',
   },
   /** About: source photograph in Agon-style identity card */
   portraitPhoto: {
-    src: '/images/blerta-portrait-about.jpg',
+    src: '/images/blerta-portrait-about.webp',
     alt: 'Portrait photograph of Blerta Ferati',
   },
 } as const
@@ -59,41 +62,41 @@ export type Experience = {
 /** Shared EDTH gallery: stage presentation first (user-annotated primary). */
 const edthImages: ProjectImage[] = [
   {
-    src: '/images/edth-04-team-present-web.jpg',
+    src: '/images/edth-04-team-present-web.webp',
     alt: 'Team presenting on stage at the European Defense Tech Hackathon',
   },
   {
-    src: '/images/edth-02-uavwatch-present-web.jpg',
+    src: '/images/edth-02-uavwatch-present-web.webp',
     alt: 'UAVWatch pitch at EDTH with Ministry of Defence audience',
   },
   {
-    src: '/images/edth-01-team-table-web.jpg',
+    src: '/images/edth-01-team-table-web.webp',
     alt: 'Blerta with her EDTH team at the work table',
   },
   {
-    src: '/images/edth-03-hall-overview-web.jpg',
+    src: '/images/edth-03-hall-overview-web.webp',
     alt: 'EDTH atrium overview with event banners',
   },
 ]
 
 const junctionxImages: ProjectImage[] = [
   {
-    src: '/images/junctionx-rooftop.jpg',
+    src: '/images/junctionx-rooftop.webp',
     alt: 'Blerta at Digi Camp rooftop gathering in Prizren',
   },
   {
-    src: '/images/junctionx-certificate.jpg',
+    src: '/images/junctionx-certificate.webp',
     alt: 'Certificate of Participation in the JunctionX Regional Hackathon',
   },
 ]
 
 const krenImages: ProjectImage[] = [
   {
-    src: '/images/kren-ceremony.jpg',
+    src: '/images/kren-ceremony.webp',
     alt: 'Blerta receiving the KREN Data Analytics and AI certificate',
   },
   {
-    src: '/images/kren-certificate.jpg',
+    src: '/images/kren-certificate.webp',
     alt: 'Close-up of the KREN, World Bank, and Coursera certificate of attendance',
   },
 ]
@@ -275,7 +278,7 @@ export const courseraCerts: CourseraCert[] = [
     issuer: 'IBM · Coursera',
     completed: '7 July 2026',
     verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/LANGDLBFTDUU',
-    image: '/images/certs/LANGDLBFTDUU.jpg',
+    image: '/images/certs/LANGDLBFTDUU.webp',
   },
   {
     id: 'HSKDTAV3SEHF',
@@ -283,7 +286,7 @@ export const courseraCerts: CourseraCert[] = [
     issuer: 'Microsoft · Coursera',
     completed: '2 May 2026',
     verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/HSKDTAV3SEHF',
-    image: '/images/certs/HSKDTAV3SEHF.jpg',
+    image: '/images/certs/HSKDTAV3SEHF.webp',
   },
   {
     id: '2DKAX6TXCVNQ',
@@ -291,7 +294,7 @@ export const courseraCerts: CourseraCert[] = [
     issuer: 'Microsoft · Coursera',
     completed: '12 May 2026',
     verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/2DKAX6TXCVNQ',
-    image: '/images/certs/2DKAX6TXCVNQ.jpg',
+    image: '/images/certs/2DKAX6TXCVNQ.webp',
   },
   {
     id: 'RIGWWX210VEB',
@@ -299,7 +302,7 @@ export const courseraCerts: CourseraCert[] = [
     issuer: 'Microsoft · Coursera',
     completed: '1 May 2026',
     verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/RIGWWX210VEB',
-    image: '/images/certs/RIGWWX210VEB.jpg',
+    image: '/images/certs/RIGWWX210VEB.webp',
   },
   {
     id: 'NFU4GNEKIPY7',
@@ -307,7 +310,7 @@ export const courseraCerts: CourseraCert[] = [
     issuer: 'Microsoft · Coursera',
     completed: '13 May 2026',
     verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/NFU4GNEKIPY7',
-    image: '/images/certs/NFU4GNEKIPY7.jpg',
+    image: '/images/certs/NFU4GNEKIPY7.webp',
   },
 ]
 

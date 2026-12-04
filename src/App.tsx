@@ -1,29 +1,15 @@
-import { Route, Routes } from 'react-router-dom'
-import { BackToTop } from './components/BackToTop'
-import { Footer } from './components/Footer'
-import { Grain } from './components/Grain'
-import { Nav } from './components/Nav'
+import { lazy, Suspense } from 'react'
 import { PinGate } from './components/PinGate'
-import { CertificationsPage } from './pages/CertificationsPage'
-import { ExperiencePage } from './pages/ExperiencePage'
-import { HomePage } from './pages/HomePage'
-import { NotFoundPage } from './pages/NotFoundPage'
+import './pin.css'
+
+const SiteApp = lazy(() => import('./SiteApp'))
 
 export default function App() {
   return (
     <PinGate>
-      <Grain />
-      <Nav />
-      <main>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/certifications" element={<CertificationsPage />} />
-          <Route path="/experience/:slug" element={<ExperiencePage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-      <Footer />
-      <BackToTop />
+      <Suspense fallback={<div className="bf-boot" aria-busy="true" aria-label="Loading" />}>
+        <SiteApp />
+      </Suspense>
     </PinGate>
   )
 }
