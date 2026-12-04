@@ -39,7 +39,7 @@ export function Certifications({ limit, showPageLink = true }: Props) {
           </div>
         </SectionReveal>
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-6 sm:grid-cols-2">
           {items.map((cert, index) => (
             <li key={cert.id}>
               <SectionReveal delay={Math.min(index * 0.04, 0.2)}>

@@ -9,8 +9,8 @@ export function About() {
       className="relative scroll-mt-24 bg-bg py-24 md:py-32"
       aria-labelledby="about-heading"
     >
-      <div className="mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-        {/* Original photo after AI hero, with Agon-style brand frame */}
+      <div className="mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
+        {/* Agon-minded identity card after AI hero */}
         <SectionReveal className="order-2 lg:order-1">
           <BrandPortrait />
         </SectionReveal>

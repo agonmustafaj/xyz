@@ -21,9 +21,9 @@ export const site = {
     src: '/images/blerta-portrait-nerve.jpg',
     alt: 'AI neural portrait of Blerta Ferati',
   },
-  /** About: original photograph in brand-framed treatment */
+  /** About: source photograph in Agon-style identity card */
   portraitPhoto: {
-    src: '/images/blerta-portrait-framed.jpg',
+    src: '/images/blerta-portrait-about.jpg',
     alt: 'Portrait photograph of Blerta Ferati',
   },
 } as const
@@ -157,11 +157,11 @@ export const experiences: Experience[] = [
     kind: 'education',
     eyebrow: 'Education',
     title: 'BSc Computer Science',
-    date: 'Degree',
+    date: 'Graduated',
     summary:
-      'Undergraduate studies in Computer Science, building a foundation in software, systems, and problem-solving.',
+      'BSc Computer Science graduate with a foundation in software, systems, and problem-solving.',
     body: [
-      'Undergraduate studies in Computer Science, building a foundation in software, systems, and problem-solving.',
+      'Graduated with a BSc in Computer Science, building a foundation in software, systems, and problem-solving.',
       'The degree anchors how I approach technology: careful craft, clear thinking, and turning ideas into digital experiences.',
     ],
     tech: ['Computer Science', 'Software fundamentals', 'Problem-solving'],
@@ -385,10 +385,10 @@ export const journey: JourneyItem[] = [
   {
     id: 'j-cs',
     slug: 'bsc-computer-science',
-    year: 'Degree',
+    year: 'Graduated',
     title: 'BSc Computer Science',
     detail:
-      'Undergraduate studies in Computer Science, building a foundation in software, systems, and problem-solving.',
+      'BSc Computer Science graduate with a foundation in software, systems, and problem-solving.',
     kind: 'education',
   },
   {
