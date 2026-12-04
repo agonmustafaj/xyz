@@ -39,7 +39,7 @@ export function Certifications({ limit, showPageLink = true }: Props) {
           </div>
         </SectionReveal>
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2">
+        <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-6">
           {items.map((cert, index) => (
             <li key={cert.id}>
               <SectionReveal delay={Math.min(index * 0.04, 0.2)}>
@@ -58,17 +58,17 @@ export function Certifications({ limit, showPageLink = true }: Props) {
                       decoding="async"
                     />
                   </div>
-                  <div className="p-5">
-                    <p className="text-[11px] tracking-[0.16em] text-accent uppercase">
+                  <div className="p-3 sm:p-5">
+                    <p className="text-[10px] tracking-[0.14em] text-accent uppercase sm:text-[11px] sm:tracking-[0.16em]">
                       {cert.issuer}
                     </p>
-                    <h3 className="font-serif mt-2 text-xl leading-snug tracking-[-0.02em]">
+                    <h3 className="font-serif mt-1.5 text-base leading-snug tracking-[-0.02em] sm:mt-2 sm:text-xl">
                       {cert.title}
                     </h3>
-                    <p className="mt-3 text-sm text-text/55">
+                    <p className="mt-2 text-[11px] leading-relaxed text-text/55 sm:mt-3 sm:text-sm">
                       {cert.completed} · ID: {cert.id}
                     </p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-xs tracking-[0.14em] text-accent uppercase">
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-[10px] tracking-[0.12em] text-accent uppercase sm:mt-5 sm:gap-2 sm:text-xs sm:tracking-[0.14em]">
                       Verify
                       <ArrowUpRight size={14} strokeWidth={1.5} />
                     </span>
