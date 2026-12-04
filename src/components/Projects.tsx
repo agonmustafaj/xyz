@@ -100,7 +100,7 @@ export function Projects() {
             Projects & hackathons
           </h2>
           <p className="mt-4 max-w-lg text-text/65">
-            Featured hackathons and collaborative builds — open each for the full story.
+            Featured hackathons and collaborative builds. Open each for the full story.
           </p>
         </SectionReveal>
 

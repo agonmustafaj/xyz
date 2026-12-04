@@ -1,14 +1,14 @@
 import { motion, useReducedMotion } from 'framer-motion'
 
 /**
- * Editorial glass orb — clean refraction, brand pink only, no muddy halo rings.
+ * Editorial glass orb, clean refraction, brand pink only, no muddy halo rings.
  */
 export function GlassSphere() {
   const reduce = useReducedMotion()
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[380px] lg:max-w-[440px]">
-      {/* Single soft atmosphere — not concentric rings */}
+      {/* Single soft atmosphere, not concentric rings */}
       <div
         className="pointer-events-none absolute top-[18%] left-[12%] h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle_at_center,#F8DDE8_0%,transparent_70%)] opacity-80"
         aria-hidden="true"
@@ -83,7 +83,7 @@ export function GlassSphere() {
           {/* Top-left sheen */}
           <ellipse cx="168" cy="148" rx="48" ry="28" fill="url(#orbSheen)" />
 
-          {/* Crisp specular — one only */}
+          {/* Crisp specular, one only */}
           <circle cx="148" cy="128" r="7" fill="#FFFFFF" fillOpacity="0.9" />
 
           {/* Quiet refraction curves */}
@@ -102,7 +102,7 @@ export function GlassSphere() {
             strokeWidth="1"
           />
 
-          {/* Tiny crystal facet — sharp, not blurry */}
+          {/* Tiny crystal facet, sharp, not blurry */}
           <g opacity="0.55">
             <path
               d="M248 155 L268 178 L248 198 L232 175 Z"

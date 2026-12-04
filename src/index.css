@@ -77,14 +77,4 @@
       transparent 72%
     );
   }
-
-  .cursor-none-desktop {
-    cursor: none;
-  }
-
-  @media (max-width: 1023px) {
-    .cursor-none-desktop {
-      cursor: auto;
-    }
-  }
 }

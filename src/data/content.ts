@@ -1,6 +1,6 @@
 /**
  * Site content for Blerta Ferati's portfolio.
- * Only confirmed facts — no placeholder markers on the live site.
+ * Only confirmed facts - no placeholder markers on the live site.
  */
 
 export type ProjectImage = {
@@ -15,21 +15,23 @@ export const site = {
   manifesto: ['Exploring technology.', 'Building ideas.', 'Creating digital experiences.'],
   status: 'Exploring the digital world',
   year: new Date().getFullYear(),
-  /** Hero — AI nerve-fiber portrait (Agon homepage style, brand pinks) */
+  url: 'https://blertaferati.netlify.app',
+  /** Hero: AI nerve-fiber portrait (Agon homepage style, brand pinks) */
   portraitAi: {
     src: '/images/blerta-portrait-nerve.jpg',
     alt: 'AI neural portrait of Blerta Ferati',
   },
-  /** About — original photograph */
+  /** About: original photograph in brand-framed treatment */
   portraitPhoto: {
-    src: '/images/blerta-portrait-original.jpg',
-    alt: 'Blerta Ferati',
+    src: '/images/blerta-portrait-framed.jpg',
+    alt: 'Portrait photograph of Blerta Ferati',
   },
 } as const
 
 export const navLinks = [
   { label: 'About', href: '/#about' },
   { label: 'Projects', href: '/#projects' },
+  { label: 'Certifications', href: '/#certifications' },
   { label: 'Journey', href: '/#journey' },
   { label: 'Contact', href: '/#contact' },
 ] as const
@@ -54,6 +56,48 @@ export type Experience = {
   images?: ProjectImage[]
 }
 
+/** Shared EDTH gallery: stage presentation first (user-annotated primary). */
+const edthImages: ProjectImage[] = [
+  {
+    src: '/images/edth-04-team-present-web.jpg',
+    alt: 'Team presenting on stage at the European Defense Tech Hackathon',
+  },
+  {
+    src: '/images/edth-02-uavwatch-present-web.jpg',
+    alt: 'UAVWatch pitch at EDTH with Ministry of Defence audience',
+  },
+  {
+    src: '/images/edth-01-team-table-web.jpg',
+    alt: 'Blerta with her EDTH team at the work table',
+  },
+  {
+    src: '/images/edth-03-hall-overview-web.jpg',
+    alt: 'EDTH atrium overview with event banners',
+  },
+]
+
+const junctionxImages: ProjectImage[] = [
+  {
+    src: '/images/junctionx-rooftop.jpg',
+    alt: 'Blerta at Digi Camp rooftop gathering in Prizren',
+  },
+  {
+    src: '/images/junctionx-certificate.jpg',
+    alt: 'Certificate of Participation in the JunctionX Regional Hackathon',
+  },
+]
+
+const krenImages: ProjectImage[] = [
+  {
+    src: '/images/kren-ceremony.jpg',
+    alt: 'Blerta receiving the KREN Data Analytics and AI certificate',
+  },
+  {
+    src: '/images/kren-certificate.jpg',
+    alt: 'Close-up of the KREN, World Bank, and Coursera certificate of attendance',
+  },
+]
+
 /** Dedicated pages for hackathons, certifications, and journey milestones. */
 export const experiences: Experience[] = [
   {
@@ -63,7 +107,7 @@ export const experiences: Experience[] = [
     title: 'European Defense Tech Hackathon',
     date: '20–22 November 2026',
     summary:
-      'EDTH — the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo.',
+      'EDTH, the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo.',
     body: [
       'It was a pleasure to be part of EDTH - European Defense Tech Hackathon, the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo!',
       '20, 21 and 22 November were three exciting and meaningful days for me and my team, filled with challenges, teamwork, new ideas and valuable experiences.',
@@ -73,24 +117,7 @@ export const experiences: Experience[] = [
       'An experience to remember!',
     ],
     tech: ['UAVWatch', 'Team collaboration', 'Defense tech'],
-    images: [
-      {
-        src: '/images/edth-02-uavwatch-present-web.jpg',
-        alt: 'UAVWatch pitch at EDTH with Ministry of Defence audience',
-      },
-      {
-        src: '/images/edth-01-team-table-web.jpg',
-        alt: 'Blerta with her EDTH team at the work table',
-      },
-      {
-        src: '/images/edth-04-team-present-web.jpg',
-        alt: 'Team presenting during the European Defense Tech Hackathon',
-      },
-      {
-        src: '/images/edth-03-hall-overview-web.jpg',
-        alt: 'EDTH atrium overview with event banners',
-      },
-    ],
+    images: edthImages,
   },
   {
     slug: 'junctionx-regional-hackathon',
@@ -106,16 +133,7 @@ export const experiences: Experience[] = [
       'A certificate of participation marks the three days of Digi Camp collaboration, learning, and building alongside peers at ITP Prizren.',
     ],
     tech: ['Digi Camp', 'ITP Prizren', 'Crossscience'],
-    images: [
-      {
-        src: '/images/junctionx-rooftop.jpg',
-        alt: 'Blerta at Digi Camp rooftop gathering in Prizren',
-      },
-      {
-        src: '/images/junctionx-certificate.jpg',
-        alt: 'Certificate of Participation in the JunctionX Regional Hackathon',
-      },
-    ],
+    images: junctionxImages,
   },
   {
     slug: 'kren-data-analytics-ai',
@@ -124,24 +142,15 @@ export const experiences: Experience[] = [
     title: 'Data Analytics & Artificial Intelligence',
     date: '30 June 2026',
     summary:
-      'Certificate of Attendance — Data Analytics and Artificial Intelligence training with Digital Development Partnership, The World Bank, KREN, and Coursera.',
+      'Certificate of Attendance for Data Analytics and Artificial Intelligence training with Digital Development Partnership, The World Bank, KREN, and Coursera.',
     body: [
       'Certificate of Attendance for the Data Analytics and Artificial Intelligence training program with Digital Development Partnership, The World Bank, KREN (Kosovo Research and Education Network), and Coursera.',
-      'One of 110 certified participants — thankful for the knowledge, experience, and opportunities this program provided.',
+      'One of 110 certified participants. Thankful for the knowledge, experience, and opportunities this program provided.',
     ],
     tech: ['Data Analytics', 'Artificial Intelligence', 'Coursera', 'KREN'],
     quote:
       'Happy to have successfully completed the Data Analytics and Artificial Intelligence training program and to be one of the 110 certified participants. Thankful for the knowledge, experience, and opportunities this program provided.',
-    images: [
-      {
-        src: '/images/kren-ceremony.jpg',
-        alt: 'Blerta receiving the KREN Data Analytics & AI certificate',
-      },
-      {
-        src: '/images/kren-certificate.jpg',
-        alt: 'Close-up of the KREN / World Bank / Coursera certificate',
-      },
-    ],
+    images: krenImages,
   },
   {
     slug: 'bsc-computer-science',
@@ -150,9 +159,9 @@ export const experiences: Experience[] = [
     title: 'BSc Computer Science',
     date: 'Degree',
     summary:
-      'Undergraduate studies in Computer Science — building a foundation in software, systems, and problem-solving.',
+      'Undergraduate studies in Computer Science, building a foundation in software, systems, and problem-solving.',
     body: [
-      'Undergraduate studies in Computer Science — building a foundation in software, systems, and problem-solving.',
+      'Undergraduate studies in Computer Science, building a foundation in software, systems, and problem-solving.',
       'The degree anchors how I approach technology: careful craft, clear thinking, and turning ideas into digital experiences.',
     ],
     tech: ['Computer Science', 'Software fundamentals', 'Problem-solving'],
@@ -164,9 +173,9 @@ export const experiences: Experience[] = [
     title: 'Continuous learning',
     date: 'Now',
     summary:
-      'Exploring modern technology, data, and AI — refining craft through courses, hackathons, and collaborative builds.',
+      'Exploring modern technology, data, and AI, refining craft through courses, hackathons, and collaborative builds.',
     body: [
-      'Exploring modern technology, data, and AI — refining craft through courses, hackathons, and collaborative builds.',
+      'Exploring modern technology, data, and AI, refining craft through courses, hackathons, and collaborative builds.',
       'I care about learning in the open: trying new tools, sharing progress, and building with people who value intentional work.',
     ],
     tech: ['Data & AI', 'Hackathons', 'Collaborative builds'],
@@ -186,7 +195,7 @@ export const about = {
   heading: 'Curious mind. Careful craft.',
   paragraphs: [
     'I am a Computer Science graduate interested in technology, software, and the quiet discipline of turning ideas into digital experiences.',
-    'I care about problem-solving, clarity, and building things that feel intentional — whether that means exploring new tools, refining an interface, or understanding how systems fit together.',
+    'I care about problem-solving, clarity, and building things that feel intentional, whether that means exploring new tools, refining an interface, or understanding how systems fit together.',
     'Recently I’ve been learning in the open: hackathons, analytics and AI training, and collaborative builds that stretch how I think.',
   ],
   asideLabel: 'Focus',
@@ -218,27 +227,10 @@ export const projects: Project[] = [
     eyebrow: 'Hackathon · Top 15 of 37',
     title: 'European Defense Tech Hackathon',
     description:
-      'EDTH — the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo. Top 15 of 37 teams.',
+      'EDTH, the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo. Top 15 of 37 teams.',
     tech: ['UAVWatch', 'Team collaboration', 'Defense tech'],
     tone: 'blush',
-    images: [
-      {
-        src: '/images/edth-02-uavwatch-present-web.jpg',
-        alt: 'UAVWatch pitch at EDTH with Ministry of Defence audience',
-      },
-      {
-        src: '/images/edth-01-team-table-web.jpg',
-        alt: 'Blerta with her EDTH team at the work table',
-      },
-      {
-        src: '/images/edth-04-team-present-web.jpg',
-        alt: 'Team presenting during the European Defense Tech Hackathon',
-      },
-      {
-        src: '/images/edth-03-hall-overview-web.jpg',
-        alt: 'EDTH atrium overview with event banners',
-      },
-    ],
+    images: edthImages,
   },
   {
     id: 'junctionx',
@@ -250,18 +242,81 @@ export const projects: Project[] = [
       'Participated in the JunctionX Regional Hackathon during Digi Camp & Digital Skills Festival (21–23 May 2026) at ITP Innovation & Training Park Prizren.',
     tech: ['Digi Camp', 'ITP Prizren', 'Crossscience'],
     tone: 'rose',
-    images: [
-      {
-        src: '/images/junctionx-rooftop.jpg',
-        alt: 'Blerta at Digi Camp rooftop gathering in Prizren',
-      },
-      {
-        src: '/images/junctionx-certificate.jpg',
-        alt: 'Certificate of Participation in the JunctionX Regional Hackathon',
-      },
-    ],
+    images: junctionxImages,
+  },
+  {
+    id: 'kren',
+    slug: 'kren-data-analytics-ai',
+    number: '03',
+    eyebrow: 'Certification · 110 participants',
+    title: 'Data Analytics & Artificial Intelligence',
+    description:
+      'Certificate of Attendance for Data Analytics and Artificial Intelligence training with Digital Development Partnership, The World Bank, KREN, and Coursera. One of 110 certified participants.',
+    tech: ['Data Analytics', 'Artificial Intelligence', 'Coursera', 'KREN'],
+    tone: 'mist',
+    images: krenImages,
   },
 ]
+
+export type CourseraCert = {
+  id: string
+  title: string
+  issuer: string
+  completed: string
+  verifyUrl: string
+  image: string
+}
+
+/** Titles and issuers fetched from Coursera verify pages. */
+export const courseraCerts: CourseraCert[] = [
+  {
+    id: 'LANGDLBFTDUU',
+    title: 'Introduction to Software Engineering',
+    issuer: 'IBM · Coursera',
+    completed: '7 July 2026',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/LANGDLBFTDUU',
+    image: '/images/certs/LANGDLBFTDUU.jpg',
+  },
+  {
+    id: 'HSKDTAV3SEHF',
+    title: 'Harnessing the Power of Data with Power BI',
+    issuer: 'Microsoft · Coursera',
+    completed: '2 May 2026',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/HSKDTAV3SEHF',
+    image: '/images/certs/HSKDTAV3SEHF.jpg',
+  },
+  {
+    id: '2DKAX6TXCVNQ',
+    title: 'Microsoft PL-300 Exam Preparation and Practice',
+    issuer: 'Microsoft · Coursera',
+    completed: '12 May 2026',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/2DKAX6TXCVNQ',
+    image: '/images/certs/2DKAX6TXCVNQ.jpg',
+  },
+  {
+    id: 'RIGWWX210VEB',
+    title: 'Preparing Data for Analysis with Microsoft Excel',
+    issuer: 'Microsoft · Coursera',
+    completed: '1 May 2026',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/RIGWWX210VEB',
+    image: '/images/certs/RIGWWX210VEB.jpg',
+  },
+  {
+    id: 'NFU4GNEKIPY7',
+    title: 'Data Modeling in Power BI',
+    issuer: 'Microsoft · Coursera',
+    completed: '13 May 2026',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/NFU4GNEKIPY7',
+    image: '/images/certs/NFU4GNEKIPY7.jpg',
+  },
+]
+
+export const certificationsPage = {
+  eyebrow: 'Learning',
+  heading: 'Certifications & continuous learning',
+  intro:
+    'Course certificates from Coursera covering software engineering, Power BI, Excel, and data modeling. These record what I have studied, not professional work experience.',
+} as const
 
 export type TechCategory = {
   id: string
@@ -269,7 +324,7 @@ export type TechCategory = {
   skills: string[]
 }
 
-/** Skills tied to confirmed study and programs — no invented stack. */
+/** Skills tied to confirmed study and programs - no invented stack. */
 export const techStack: TechCategory[] = [
   {
     id: 'foundations',
@@ -306,7 +361,7 @@ export const journey: JourneyItem[] = [
     year: 'Nov 2026',
     title: 'European Defense Tech Hackathon',
     detail:
-      'Top 15 of 37 teams at EDTH — the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo.',
+      'Top 15 of 37 teams at EDTH, the first hackathon of its kind in the Balkans, hosted at the Ministry of Defence of Kosovo.',
     kind: 'hackathon',
   },
   {
@@ -315,20 +370,8 @@ export const journey: JourneyItem[] = [
     year: '30.06.2026',
     title: 'Data Analytics & Artificial Intelligence',
     detail:
-      'Certificate of Attendance — Data Analytics and Artificial Intelligence training with Digital Development Partnership, The World Bank, KREN (Kosovo Research and Education Network), and Coursera. One of 110 certified participants.',
+      'Certificate of Attendance for Data Analytics and Artificial Intelligence training with Digital Development Partnership, The World Bank, KREN (Kosovo Research and Education Network), and Coursera. One of 110 certified participants.',
     kind: 'certification',
-    quote:
-      'Happy to have successfully completed the Data Analytics and Artificial Intelligence training program and to be one of the 110 certified participants. Thankful for the knowledge, experience, and opportunities this program provided.',
-    images: [
-      {
-        src: '/images/kren-ceremony.jpg',
-        alt: 'Blerta receiving the KREN Data Analytics & AI certificate',
-      },
-      {
-        src: '/images/kren-certificate.jpg',
-        alt: 'Close-up of the KREN / World Bank / Coursera certificate',
-      },
-    ],
   },
   {
     id: 'j-junctionx',
@@ -336,7 +379,7 @@ export const journey: JourneyItem[] = [
     year: '21–23 May 2026',
     title: 'JunctionX Regional Hackathon',
     detail:
-      'Certificate of Participation — Digi Camp & Digital Skills Festival at ITP Innovation & Training Park Prizren.',
+      'Certificate of Participation, Digi Camp & Digital Skills Festival at ITP Innovation & Training Park Prizren.',
     kind: 'hackathon',
   },
   {
@@ -345,7 +388,7 @@ export const journey: JourneyItem[] = [
     year: 'Degree',
     title: 'BSc Computer Science',
     detail:
-      'Undergraduate studies in Computer Science — building a foundation in software, systems, and problem-solving.',
+      'Undergraduate studies in Computer Science, building a foundation in software, systems, and problem-solving.',
     kind: 'education',
   },
   {
@@ -354,7 +397,7 @@ export const journey: JourneyItem[] = [
     year: 'Now',
     title: 'Continuous learning',
     detail:
-      'Exploring modern technology, data, and AI — refining craft through courses, hackathons, and collaborative builds.',
+      'Exploring modern technology, data, and AI, refining craft through courses, hackathons, and collaborative builds.',
     kind: 'learning',
   },
 ]
@@ -366,7 +409,7 @@ export const personality = {
     {
       id: 'exploring',
       label: 'Exploring',
-      body: 'Curious about how thoughtful software can feel — interfaces, systems, and the spaces between ideas and finished work.',
+      body: 'Curious about how thoughtful software can feel: interfaces, systems, and the spaces between ideas and finished work.',
     },
     {
       id: 'learning',

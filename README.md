@@ -1,4 +1,4 @@
-# Blerta Ferati — Portfolio
+# Blerta Ferati - Portfolio
 
 Premium personal portfolio for Blerta Ferati (BSc Computer Science).
 
@@ -8,6 +8,7 @@ Premium personal portfolio for Blerta Ferati (BSc Computer Science).
 - Tailwind CSS
 - Framer Motion
 - Lucide icons
+- React Router
 
 ## Run locally
 
@@ -26,3 +27,5 @@ npm run preview
 ## Edit content
 
 Site copy lives in `src/data/content.ts`.
+
+Live site: https://blertaferati.netlify.app/ (PIN: 0807)
