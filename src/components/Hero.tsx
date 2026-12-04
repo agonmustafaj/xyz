@@ -1,5 +1,4 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
 import { site } from '../data/content'
 import { Portrait } from './Portrait'
 
@@ -78,23 +77,6 @@ export function Hero({ ready }: Props) {
           <Portrait />
         </motion.div>
       </div>
-
-      <motion.a
-        href="#about"
-        className="absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] tracking-[0.22em] text-text/50 uppercase transition-colors hover:text-text"
-        initial={show ? { opacity: 0 } : false}
-        animate={ready ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ delay: 0.7, duration: 0.6 }}
-        aria-label="Scroll to about"
-      >
-        Scroll
-        <motion.span
-          animate={reduce ? undefined : { y: [0, 6, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <ChevronDown size={16} strokeWidth={1.5} />
-        </motion.span>
-      </motion.a>
     </section>
   )
 }
